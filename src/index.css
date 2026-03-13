@@ -1,0 +1,305 @@
+/* CSS style sheet for SkyOracle react web app */
+
+/* Styling for body of the webpage */
+
+body {
+  background-image: url("./assets/clearskies.jpg");
+  background-size: cover;
+  background-attachment: fixed;
+  color: white;
+  font-family: Arial, sans-serif;
+  margin: 50px 10%;
+  text-shadow: 1px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+/* Styling for certain text classes */
+
+.big-number {
+  font-size: 75px;
+  margin: 0px;
+}
+
+.lesser-text {
+  color: rgba(255, 255, 255, 0.8);
+}
+
+/* Styling for website title, search bar, and dropdown */
+
+.title-search {
+  position: relative;
+  z-index: 1000;
+  text-align: center;
+  box-shadow:
+    inset 2px 2px 6px 2px rgba(255, 255, 255, 0.08),
+    5px 5px 20px rgba(0, 0, 0, 0.25);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 10px;
+  padding: 25px;
+  background-color: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(5px);
+  grid-area: title-search;
+}
+
+.search-bar {
+  display: flex;
+  border: 5px;
+  border-radius: 50px;
+  text-align: center;
+  justify-content: center;
+  box-shadow: inset -3px 4px 10px 2px rgb(45, 47, 47, 0.2);
+}
+
+.search-bar:focus-within {
+  box-shadow: inset -3px 4px 10px 3px rgb(30, 31, 31, 0.3);
+}
+
+.search-input {
+  background: transparent;
+  border: transparent;
+  outline: none;
+  color: white;
+  text-shadow: 1px 2px 4px rgba(0, 0, 0, 0.3);
+  font-size: 20px;
+  margin-right: auto;
+  margin-left: 20px;
+}
+
+.search-input::placeholder {
+  color: rgb(246, 252, 255);
+  text-shadow: 1px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.search-btn {
+  background: transparent;
+  border: none;
+  rotate: 45deg;
+  color: rgb(255, 255, 255);
+  text-shadow: 1px 2px 4px rgba(0, 0, 0, 0.3);
+  font-size: 40px;
+  margin-left: auto;
+  margin-right: 15px;
+}
+
+.search-btn:hover {
+  cursor: pointer;
+}
+
+.cities-dropdown {
+  margin-top: 20px;
+  position: relative;
+  width: 100%;
+}
+
+.dropdown-header {
+  display: flex;
+  justify-content: space-between;
+  background: transparent;
+  border-radius: 50px;
+  box-shadow: inset -3px 4px 10px 2px rgb(45, 47, 47, 0.2);
+  padding: 15px 25px;
+  color: white;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+.dropdown-header:hover {
+  box-shadow: inset -3px 4px 10px 3px rgb(30, 31, 31, 0.3);
+}
+
+.dropdown-list {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  background-color: rgba(255, 255, 255, 1);
+  box-shadow: 5px 5px 20px rgba(0, 0, 0, 0.25);
+  border-radius: 10px;
+  padding: 0;
+  list-style: none;
+  overflow: hidden;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.dropdown-item {
+  padding: 12px 15px;
+  color: #333;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.dropdown-item:hover {
+  background: rgba(0, 120, 255, 0.1);
+}
+
+.dropdown-arrow-closed {
+  rotate: -90deg;
+  transition: rotate 0.3s ease;
+}
+
+.dropdown-arrow-open {
+  rotate: 0deg;
+  transition: rotate 0.3s ease;
+}
+
+/* Styling for grid layout */
+
+.weather-app-layout {
+  display: grid;
+  gap: 20px;
+  grid-template-columns: 1fr 1fr;
+  grid-template-areas:
+    "title-search title-search"
+    "weather-info-section weather-info-section";
+}
+
+.weather-info-section {
+  display: grid;
+  gap: 20px;
+  grid-area: weather-info-section;
+  grid-template-columns: subgrid;
+  grid-template-areas:
+    "main-weather-card main-weather-card"
+    "percipitation-card humidity-card"
+    "visibility-card wind-card"
+    "pressure-card wind-card"
+    "footer-card footer-card";
+}
+
+/* Styling for all weather cards */
+
+.weather-card {
+  box-shadow:
+    inset 2px 2px 6px 2px rgba(210, 197, 197, 0.15),
+    5px 5px 20px rgba(0, 0, 0, 0.25);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 10px;
+  padding: 8px 25px;
+  background-color: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(5px);
+  font-size: 30px;
+  position: relative;
+}
+
+.weather-card > p {
+  margin-top: 10px;
+}
+
+.card-heading {
+  font-size: 25px;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+/* Styling for main weather card*/
+
+.temperature {
+  font-size: 100px;
+  font-weight: bold;
+  margin: -5px;
+}
+
+.weather-description {
+  text-transform: capitalize;
+}
+
+/* Styling for assigning grid-areas */
+
+.main-weather-card {
+  grid-area: main-weather-card;
+  font-size: 30px;
+  text-align: center;
+}
+
+.percipitation-card {
+  grid-area: percipitation-card;
+}
+
+.humidity-card {
+  grid-area: humidity-card;
+}
+
+.pressure-card {
+  grid-area: pressure-card;
+  /* Make room for pressure scale */
+  position: relative;
+  padding-bottom: 70px;
+}
+
+.wind-card {
+  grid-area: wind-card;
+  position: relative;
+}
+
+.visibility-card {
+  grid-area: visibility-card;
+}
+
+/* Footer Card Styling */
+
+.footer-card {
+  grid-area: footer-card;
+  font-size: 18px;
+  text-align: center;
+}
+
+/* Pressure Card Styling */
+
+.pressure-scale {
+  position: absolute;
+  bottom: 35px;
+  justify-self: center;
+  background: linear-gradient(
+    to right,
+    /* rgba(200, 0, 0, 0.5),
+    rgba(200, 200, 0, 0.5),
+    rgba(0, 120, 0, 0.5) */
+    rgba(184, 216, 255, 0.5),
+    rgba(97, 165, 255, 0.5)
+  );
+  border: 3px solid white;
+  box-shadow: 5px 5px 20px rgba(0, 0, 0, 0.25);
+  border-radius: 20px;
+  width: 85%;
+  height: 8px;
+}
+
+.scale-numbers {
+  position: relative;
+  font-size: 15px;
+  top: 40px;
+}
+
+.pressure-scale::after {
+  content: "*";
+  color: rgb(255, 255, 255, 0);
+  text-shadow: none;
+  position: relative;
+  bottom: 13px;
+  left: var(--pressure-pos, 50%);
+  background-color: white;
+  border-radius: 10px;
+}
+
+/* Compass styling (wind card) */
+
+.compass-container {
+  justify-self: center;
+  position: absolute;
+  bottom: 30px;
+  height: 256px;
+  width: 256px;
+}
+
+.compass-image {
+  width: 250px;
+}
+
+/* The Needle */
+.compass-needle {
+  width: 40%;
+  height: 90%;
+  position: absolute;
+  left: 74px;
+  bottom: 17px;
+  rotate: var(--compass-deg, 25deg);
+  filter: drop-shadow(5px 5px 20px rgba(0, 0, 0, 0.25));
+}
