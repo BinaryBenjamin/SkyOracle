@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import SearchBar from "./components/searchBar";
 import DropdownMenu from "./components/dropdownMenu";
 import MainWeatherCard from "./components/weather-info-cards/mainWeatherCard";
@@ -9,12 +9,23 @@ import VisibilityCard from "./components/weather-info-cards/visibilityCard";
 import PressureCard from "./components/weather-info-cards/pressureCard";
 import Footer from "./components/weather-info-cards/footer";
 
+// import background images
+import clearImg from "./assets/clear.jpg";
+import cloudsImg from "./assets/clouds.jpg";
+import thunderstormImg from "./assets/thunderstorm.jpg";
+import rainImg from "./assets/rain.jpg";
+import fogImg from "./assets/fog.jpg";
+import snowImg from "./assets/snow.jpg";
+import squallImg from "./assets/squall.jpg";
+import tornadoImg from "./assets/tornado.jpg";
+
 function App() {
   const [cityName, setCityName] = useState("Charlotte");
   const [topCitiesData, setTopCitiesData] = useState({});
   const [weatherData, setWeatherData] = useState({});
   const [showWeatherInfo, setShowWeatherInfo] = useState(false);
   const [errorMessage, setErrorMessage] = useState([false, ""]);
+  const [condition, setCondition] = useState("clear"); // weather condition showing in background.
   const apiKey = import.meta.env.VITE_OPENWEATHER_API_KEY;
 
   // function/handler to grab possible cities from the API that match user's input.
@@ -66,6 +77,8 @@ function App() {
       const weatherData = await response.json();
       // Stores weather data for the selected city, used in weather info components.
       setWeatherData(weatherData);
+      // Change the weather condition based on the selected city for background.
+      setCondition(weatherData.list[0].weather[0].main.toLowerCase());
       // Show weather info components after fetching data.
       setShowWeatherInfo(true);
     } catch (error) {
@@ -73,6 +86,34 @@ function App() {
       setErrorMessage([true, `❌ Error: ${error.message}`]);
     }
   }
+
+  // Set background image based on weather condition of the selected city.
+  useEffect(() => {
+    const backgroundImages = { // Background images for different weather conditions.
+      clear: clearImg,
+      clouds: cloudsImg,
+
+      thunderstorm: thunderstormImg,
+      drizzle: rainImg,
+      rain: rainImg,
+
+      snow: snowImg,
+
+      mist: fogImg,
+      fog: fogImg,
+      haze: fogImg,
+      dust: fogImg,
+      smoke: fogImg,
+      sand: fogImg,
+      ash: fogImg,
+
+      squall: squallImg,
+      tornado: tornadoImg,
+    };
+
+    // Set the background image based on the current weather condition.
+    document.body.style.backgroundImage = `url(${backgroundImages[condition]})`;
+  }, [condition]);
 
   return (
     <div className="weather-app-layout">
