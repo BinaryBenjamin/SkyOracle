@@ -16,7 +16,7 @@ SkyOracle is simple to use and simply requires a API key to Openweathermap.org i
 When SkyOracle is opened in the web, the user must simply input the name of the city, select from
 the dropdown menu which city they refer to, and view the weather information presented.
 
-## Future Features List:
+## Possible Future Features List:
 
 - Animated backgrounds to reflect weather (raindrops, moving clouds, etc.).
 - 5 day weather forcast.
